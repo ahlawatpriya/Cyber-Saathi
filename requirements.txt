@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+streamlit
+nltk
+beautifulsoup4
+requests
+joblib
+plotly
+pillow
+reportlab
+pyzbar
+pytesseract
