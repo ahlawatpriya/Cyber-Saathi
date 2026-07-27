@@ -566,23 +566,23 @@ def analyze_email(pipeline, email_body):
     
     if risk_score <= 20.0:
         threat_level = "Safe"
-        color_hex = "#00ff66"
+        color_hex = "#22c55e"
         card_class = "safe"
     elif risk_score <= 45.0:
         threat_level = "Low Risk"
-        color_hex = "#0099ff"
+        color_hex = "#3b82f6"
         card_class = "low"
     elif risk_score <= 70.0:
         threat_level = "Medium Risk"
-        color_hex = "#ffaa00"
+        color_hex = "#f59e0b"
         card_class = "medium"
     elif risk_score <= 90.0:
         threat_level = "High Risk"
-        color_hex = "#ff6600"
+        color_hex = "#f97316"
         card_class = "high"
     else:
         threat_level = "Critical"
-        color_hex = "#ff073a"
+        color_hex = "#ef4444"
         card_class = "critical"
         
     recommendations = []
@@ -657,23 +657,23 @@ def analyze_job_offer(text):
     
     if risk_score <= 20.0:
         threat_level = "Safe"
-        color = "#00ff66"
+        color = "#22c55e"
         card_class = "safe"
     elif risk_score <= 45.0:
         threat_level = "Low Risk"
-        color = "#0099ff"
+        color = "#3b82f6"
         card_class = "low"
     elif risk_score <= 70.0:
         threat_level = "Medium Risk"
-        color = "#ffaa00"
+        color = "#f59e0b"
         card_class = "medium"
     elif risk_score <= 90.0:
         threat_level = "High Risk"
-        color = "#ff6600"
+        color = "#f97316"
         card_class = "high"
     else:
         threat_level = "Critical"
-        color = "#ff073a"
+        color = "#ef4444"
         card_class = "critical"
         
     recommendations = []
@@ -739,23 +739,23 @@ def analyze_upi_receipt(text):
     
     if risk_score <= 20.0:
         threat_level = "Safe"
-        color = "#00ff66"
+        color = "#22c55e"
         card_class = "safe"
     elif risk_score <= 45.0:
         threat_level = "Low Risk"
-        color = "#0099ff"
+        color = "#3b82f6"
         card_class = "low"
     elif risk_score <= 70.0:
         threat_level = "Medium Risk"
-        color = "#ffaa00"
+        color = "#f59e0b"
         card_class = "medium"
     elif risk_score <= 90.0:
         threat_level = "High Risk"
-        color = "#ff6600"
+        color = "#f97316"
         card_class = "high"
     else:
         threat_level = "Critical"
-        color = "#ff073a"
+        color = "#ef4444"
         card_class = "critical"
         
     recommendations = []
@@ -1065,13 +1065,13 @@ def draw_india_threat_map():
         hover_name="location",
         text="location",
         size_max=30,
-        color_continuous_scale=["#00ff66", "#ffaa00", "#ff073a"],
+        color_continuous_scale=["#22c55e", "#f59e0b", "#ef4444"],
         title="Geospatial Threat Log Distribution (India Center-Grid)"
     )
     
     fig.update_traces(
         textposition='top center',
-        marker=dict(line=dict(width=1, color='#00ffcc'))
+        marker=dict(line=dict(width=1, color='#5b8dff'))
     )
     
     fig.update_layout(
@@ -1101,82 +1101,276 @@ def main():
         initial_sidebar_state="expanded"
     )
 
-    # ACCENT CSS: neon accents and equal height layout attributes for metrics
+    # PREMIUM ENTERPRISE DESIGN SYSTEM — visual layer only, no functional changes
     st.markdown("""
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+        --bg-app: #0a0e1a;
+        --bg-card: #131826;
+        --bg-card-hover: #171d2e;
+        --bg-elevated: #1a2033;
+        --border-subtle: rgba(148, 163, 184, 0.12);
+        --border-strong: rgba(148, 163, 184, 0.22);
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --accent: #5b8dff;
+        --accent-2: #22d3ee;
+        --accent-soft: rgba(91, 141, 255, 0.12);
+        --safe: #22c55e;
+        --low: #3b82f6;
+        --medium: #f59e0b;
+        --high: #f97316;
+        --critical: #ef4444;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+        --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.35);
+        --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important; }
+
     .stApp {
-        background-color: #0b0e14 !important;
-        color: #e2e8f0 !important;
+        background:
+            radial-gradient(1200px 600px at 15% -5%, rgba(91,141,255,0.08), transparent 60%),
+            radial-gradient(1000px 500px at 100% 0%, rgba(34,211,238,0.05), transparent 55%),
+            var(--bg-app) !important;
+        color: var(--text-primary) !important;
     }
+
+    /* Typography */
     h1, h2, h3 {
-        color: #00ffcc !important;
-        font-family: 'Courier New', Courier, monospace;
-        text-shadow: 0 0 10px rgba(0, 255, 204, 0.15);
+        color: var(--text-primary) !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em;
+        text-shadow: none !important;
     }
+    h4, h5, h6 { color: var(--text-primary) !important; font-weight: 700 !important; }
+    p, span, li, label, .stMarkdown { color: var(--text-secondary); }
+    hr { border-color: var(--border-subtle) !important; margin: 1.75rem 0 !important; }
+
+    /* Main content padding */
+    .block-container { padding-top: 2rem !important; padding-bottom: 3rem !important; max-width: 1300px; }
+
+    /* Sidebar */
     [data-testid="stSidebar"] {
-        background-color: #07090d !important;
-        border-right: 1px solid #00ffcc22;
+        background: linear-gradient(180deg, #0d1120 0%, #0a0d18 100%) !important;
+        border-right: 1px solid var(--border-subtle);
     }
+    [data-testid="stSidebar"] .block-container { padding-top: 1.25rem; }
+    [data-testid="stSidebar"] label, [data-testid="stSidebar"] p { color: var(--text-secondary) !important; }
+
+    /* Sidebar radio nav styled as a modern menu list */
+    [data-testid="stSidebar"] div[role="radiogroup"] { gap: 4px; display: flex; flex-direction: column; }
+    [data-testid="stSidebar"] div[role="radiogroup"] label {
+        background: transparent;
+        border-radius: var(--radius-md);
+        padding: 10px 14px !important;
+        margin: 1px 0 !important;
+        transition: all 0.18s ease;
+        border: 1px solid transparent;
+        cursor: pointer;
+    }
+    [data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--border-subtle);
+    }
+    [data-testid="stSidebar"] div[role="radiogroup"] input:checked ~ div {
+        border-color: var(--accent) !important;
+    }
+
+    /* Metric / result cards */
     .metric-card {
-        border-radius: 8px;
-        padding: 20px;
-        margin-top: 10px;
+        border-radius: var(--radius-lg);
+        padding: 22px 24px;
+        margin-top: 8px;
         margin-bottom: 20px;
-        color: #ffffff;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        color: var(--text-primary);
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-soft);
         height: 160px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         box-sizing: border-box;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .metric-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-elevated);
+        border-color: var(--border-strong);
     }
     .metric-card h4 {
-        margin: 0 0 8px 0;
-        font-size: 0.9rem;
-        letter-spacing: 1px;
+        margin: 0 0 8px 0 !important;
+        font-size: 0.78rem !important;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: #8892b0 !important;
+        font-weight: 700 !important;
+        color: var(--text-secondary) !important;
     }
     .metric-card div.value {
-        font-size: 2.2rem;
-        font-weight: 700;
-        font-family: 'Courier New', Courier, monospace;
+        font-size: 2.1rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
     }
-    .safe {
-        background: linear-gradient(135deg, #072214 0%, #0d1611 100%);
-        border-left: 5px solid #00ff66;
-    }
-    .low {
-        background: linear-gradient(135deg, #071926 0%, #091017 100%);
-        border-left: 5px solid #0099ff;
-    }
-    .medium {
-        background: linear-gradient(135deg, #241c09 0%, #15120c 100%);
-        border-left: 5px solid #ffaa00;
-    }
-    .high {
-        background: linear-gradient(135deg, #241407 0%, #17100b 100%);
-        border-left: 5px solid #ff6600;
-    }
-    .critical {
-        background: linear-gradient(135deg, #2a0b12 0%, #160a0c 100%);
-        border-left: 5px solid #ff073a;
-        box-shadow: 0 0 15px rgba(255, 7, 58, 0.2);
-    }
-    
+    .metric-card p { color: var(--text-muted) !important; }
+
+    .safe    { border-left: 3px solid var(--safe); }
+    .low     { border-left: 3px solid var(--low); }
+    .medium  { border-left: 3px solid var(--medium); }
+    .high    { border-left: 3px solid var(--high); }
+    .critical{ border-left: 3px solid var(--critical); box-shadow: 0 0 0 1px rgba(239,68,68,0.15), var(--shadow-soft); }
+
+    .safe    div.value { color: var(--safe); }
+    .low     div.value { color: var(--low); }
+    .medium  div.value { color: var(--medium); }
+    .high    div.value { color: var(--high); }
+    .critical div.value{ color: var(--critical); }
+
+    /* Buttons */
     div.stButton > button {
-        background-color: #101524 !important;
-        color: #00ffcc !important;
-        border: 1px solid #00ffcc88 !important;
-        border-radius: 4px !important;
-        font-weight: bold;
-        transition: all 0.3s;
+        background: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+        border: 1px solid var(--border-strong) !important;
+        border-radius: var(--radius-md) !important;
+        font-weight: 600 !important;
+        padding: 0.55rem 1.1rem !important;
+        transition: all 0.2s ease !important;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
     }
     div.stButton > button:hover {
-        background-color: #00ffcc !important;
-        color: #070a0f !important;
-        border: 1px solid #00ffcc !important;
-        box-shadow: 0 0 10px #00ffcc;
+        background: linear-gradient(135deg, var(--accent) 0%, #4a72e0 100%) !important;
+        color: #ffffff !important;
+        border-color: var(--accent) !important;
+        box-shadow: 0 8px 20px rgba(91, 141, 255, 0.35) !important;
+        transform: translateY(-1px);
+    }
+    div.stButton > button:active { transform: translateY(0); }
+
+    button[kind="primary"] {
+        background: linear-gradient(135deg, var(--accent) 0%, #4a72e0 100%) !important;
+        border: none !important;
+        color: #fff !important;
+    }
+
+    /* Download buttons */
+    div.stDownloadButton > button {
+        background: linear-gradient(135deg, var(--accent) 0%, #4a72e0 100%) !important;
+        color: #fff !important;
+        border: none !important;
+        border-radius: var(--radius-md) !important;
+        font-weight: 700 !important;
+        padding: 0.65rem 1.2rem !important;
+        box-shadow: 0 6px 18px rgba(91, 141, 255, 0.28) !important;
+        transition: all 0.2s ease !important;
+    }
+    div.stDownloadButton > button:hover {
+        box-shadow: 0 10px 26px rgba(91, 141, 255, 0.42) !important;
+        transform: translateY(-1px);
+    }
+
+    /* Inputs */
+    .stTextInput input, .stTextArea textarea, .stNumberInput input {
+        background: var(--bg-card) !important;
+        color: var(--text-primary) !important;
+        border: 1px solid var(--border-subtle) !important;
+        border-radius: var(--radius-md) !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stTextInput input:focus, .stTextArea textarea:focus, .stNumberInput input:focus {
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 0 3px var(--accent-soft) !important;
+    }
+    .stTextInput input::placeholder, .stTextArea textarea::placeholder { color: var(--text-muted) !important; }
+
+    /* File uploader */
+    [data-testid="stFileUploaderDropzone"] {
+        background: var(--bg-card) !important;
+        border: 1.5px dashed var(--border-strong) !important;
+        border-radius: var(--radius-lg) !important;
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    [data-testid="stFileUploaderDropzone"]:hover {
+        border-color: var(--accent) !important;
+        background: var(--bg-card-hover) !important;
+    }
+
+    /* Tabs */
+    .stTabs [data-baseweb="tab-list"] { gap: 4px; border-bottom: 1px solid var(--border-subtle); }
+    .stTabs [data-baseweb="tab"] {
+        color: var(--text-secondary) !important;
+        font-weight: 600 !important;
+        border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+        padding: 10px 18px !important;
+    }
+    .stTabs [aria-selected="true"] {
+        color: var(--accent) !important;
+        background: var(--accent-soft) !important;
+    }
+
+    /* Alerts */
+    [data-testid="stAlert"] {
+        border-radius: var(--radius-md) !important;
+        border: 1px solid var(--border-subtle) !important;
+        backdrop-filter: blur(6px);
+    }
+
+    /* Dataframes / tables */
+    [data-testid="stDataFrame"], .stTable {
+        border-radius: var(--radius-lg) !important;
+        overflow: hidden;
+        border: 1px solid var(--border-subtle) !important;
+    }
+
+    /* Metric widget (st.metric) */
+    [data-testid="stMetric"] {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 16px 18px;
+    }
+    [data-testid="stMetricLabel"] { color: var(--text-secondary) !important; }
+    [data-testid="stMetricValue"] { color: var(--text-primary) !important; font-weight: 800 !important; }
+
+    /* Expander */
+    .streamlit-expanderHeader {
+        background: var(--bg-card) !important;
+        border-radius: var(--radius-md) !important;
+        border: 1px solid var(--border-subtle) !important;
+        font-weight: 600 !important;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-app); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+    /* Fade-in animation for content blocks */
+    .block-container { animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Badge pill helper */
+    .css-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-card);
+        color: var(--text-secondary);
     }
     </style>
     """, unsafe_allow_html=True)
@@ -1199,22 +1393,43 @@ def main():
 
     # Title block
     st.markdown("""
-    <div style="text-align: center; margin-top: 10px; margin-bottom: 25px;">
-        <h1 style="color: #00ffcc; text-shadow: 0 0 15px rgba(0,255,204,0.4); font-size: 3.0rem; margin: 0;">🛡️ CYBER SAATHI</h1>
-        <p style="color: #8892b0; font-family: monospace; font-size: 1.0rem; letter-spacing: 2px; margin: 5px 0 0 0;">
-            AI-POWERED CITIZEN CYBER SAFETY & VOLUNTEER INTELLIGENCE PLATFORM
+    <div style="text-align: center; margin-top: 4px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <div style="display:inline-flex; align-items:center; gap:12px; padding: 8px 20px; border-radius: 999px;
+                    background: linear-gradient(135deg, rgba(91,141,255,0.12), rgba(34,211,238,0.08));
+                    border: 1px solid rgba(91,141,255,0.25); margin-bottom: 18px;">
+            <span style="font-size: 1.4rem;">🛡️</span>
+            <span style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: #5b8dff; text-transform: uppercase;">Enterprise Cyber Defense Platform</span>
+        </div>
+        <h1 style="font-size: 2.8rem; margin: 0; line-height: 1.1;
+                   background: linear-gradient(135deg, #f1f5f9 20%, #5b8dff 65%, #22d3ee 100%);
+                   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+                   font-weight: 900; letter-spacing: -0.03em;">
+            Cyber Saathi
+        </h1>
+        <p style="color: #94a3b8; font-size: 1.02rem; letter-spacing: 0.01em; margin: 10px 0 0 0; font-weight: 500;">
+            AI-Powered Citizen Cyber Safety &amp; Volunteer Intelligence Platform
         </p>
     </div>
     """, unsafe_allow_html=True)
 
     # Sidebar Navigation Router
     st.sidebar.markdown("""
-    <div style="text-align: center; padding: 10px 0;">
-        <span style="font-size: 3rem;">🛡️</span>
-        <h3 style="margin: 10px 0 0 0; color: #00ffcc;">NAVIGATION</h3>
+    <div style="text-align: center; padding: 6px 0 22px 0; margin-bottom: 10px; border-bottom: 1px solid rgba(148,163,184,0.12);">
+        <div style="display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px;
+                    border-radius: 14px; background: linear-gradient(135deg, #5b8dff, #22d3ee);
+                    box-shadow: 0 6px 18px rgba(91,141,255,0.35); margin-bottom: 10px;">
+            <span style="font-size: 1.7rem;">🛡️</span>
+        </div>
+        <div style="font-size: 1.05rem; font-weight: 800; color: #f1f5f9; letter-spacing: -0.01em;">Cyber Saathi</div>
+        <div style="font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #64748b; text-transform: uppercase; margin-top: 2px;">Command Console</div>
     </div>
     """, unsafe_allow_html=True)
-    
+
+    st.sidebar.markdown("""
+    <div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: #64748b;
+                text-transform: uppercase; margin: 4px 0 6px 4px;">Modules</div>
+    """, unsafe_allow_html=True)
+
     menu_choice = st.sidebar.radio(
         "Modules",
         [
@@ -1229,14 +1444,36 @@ def main():
             "📊 Threat Analytics",
             "🤝 Community Intelligence",
             "⚙️ Model Manager"
-        ]
+        ],
+        label_visibility="collapsed"
     )
     
-    st.sidebar.markdown("---")
     st.sidebar.markdown("""
-    **PLATFORM MODE**: <span style='color:#00ff66;'>CITIZEN VIGILANCE</span>  
-    **VOLUNTEER NODES**: `Active (SQLite DB)`  
-    **CLASSIFIER**: `RandomForest ML`
+    <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,0.12);">
+        <div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: #64748b;
+                    text-transform: uppercase; margin: 0 0 10px 4px;">System Status</div>
+        <div style="background: #131826; border: 1px solid rgba(148,163,184,0.12); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:0.8rem; color:#94a3b8; font-weight:500;">Platform Mode</span>
+                <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.76rem; font-weight:700; color:#22c55e;">
+                    <span style="width:6px; height:6px; border-radius:50%; background:#22c55e; box-shadow:0 0 6px #22c55e;"></span>
+                    Citizen Vigilance
+                </span>
+            </div>
+        </div>
+        <div style="background: #131826; border: 1px solid rgba(148,163,184,0.12); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:0.8rem; color:#94a3b8; font-weight:500;">Volunteer Nodes</span>
+                <span style="font-size:0.76rem; font-weight:700; color:#f1f5f9;">Active (SQLite)</span>
+            </div>
+        </div>
+        <div style="background: #131826; border: 1px solid rgba(148,163,184,0.12); border-radius: 10px; padding: 12px 14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:0.8rem; color:#94a3b8; font-weight:500;">Classifier Engine</span>
+                <span style="font-size:0.76rem; font-weight:700; color:#f1f5f9;">RandomForest ML</span>
+            </div>
+        </div>
+    </div>
     """, unsafe_allow_html=True)
 
     # Fetch fresh DB statistics for display
@@ -1306,10 +1543,22 @@ def main():
         with col_r:
             st.markdown("### ⚠️ Active Community Alerts")
             st.markdown("""
-            * 🔴 **Digital Arrest Alert**: Callers posing as CBI/Police over Skype threatening immediate arrests over parcels. Legitimate agencies never arrest online.
-            * 🟡 **Cashback QR Code fraud**: Fraudsters sending WhatsApp stickers saying 'Scan to receive payment'. Scanning UPI QRs always debits money.
-            * 🟡 **Fake Job offers**: Telegram tasks groups asking deposits for movie reviews.
-            """)
+            <div style="background:#131826; border:1px solid rgba(148,163,184,0.12); border-left:3px solid #ef4444;
+                        border-radius:10px; padding:14px 16px; margin-bottom:10px;">
+                <div style="font-size:0.85rem; font-weight:700; color:#f1f5f9; margin-bottom:4px;">🔴 Digital Arrest Alert</div>
+                <div style="font-size:0.8rem; color:#94a3b8; line-height:1.5;">Callers posing as CBI/Police over Skype threatening immediate arrests over parcels. Legitimate agencies never arrest online.</div>
+            </div>
+            <div style="background:#131826; border:1px solid rgba(148,163,184,0.12); border-left:3px solid #f59e0b;
+                        border-radius:10px; padding:14px 16px; margin-bottom:10px;">
+                <div style="font-size:0.85rem; font-weight:700; color:#f1f5f9; margin-bottom:4px;">🟡 Cashback QR Code Fraud</div>
+                <div style="font-size:0.8rem; color:#94a3b8; line-height:1.5;">Fraudsters sending WhatsApp stickers saying 'Scan to receive payment'. Scanning UPI QRs always debits money.</div>
+            </div>
+            <div style="background:#131826; border:1px solid rgba(148,163,184,0.12); border-left:3px solid #f59e0b;
+                        border-radius:10px; padding:14px 16px;">
+                <div style="font-size:0.85rem; font-weight:700; color:#f1f5f9; margin-bottom:4px;">🟡 Fake Job Offers</div>
+                <div style="font-size:0.8rem; color:#94a3b8; line-height:1.5;">Telegram task groups asking deposits for movie reviews and "VIP" task unlocks.</div>
+            </div>
+            """, unsafe_allow_html=True)
 
     # ==========================================
     # MODULE 2: PHISHING DETECTION
@@ -1386,7 +1635,7 @@ def main():
                 gauge = {
                     'axis': {'range': [None, 100]},
                     'bar': {'color': result['color']},
-                    'bgcolor': "#141822",
+                    'bgcolor': "#131826",
                     'steps': [
                         {'range': [0, 20], 'color': 'rgba(0, 255, 102, 0.1)'},
                         {'range': [20, 45], 'color': 'rgba(0, 153, 255, 0.1)'},
@@ -2010,11 +2259,11 @@ def main():
                     names='Threat Level', 
                     color='Threat Level',
                     color_discrete_map={
-                        'Safe': '#00ff66',
-                        'Low Risk': '#0099ff',
-                        'Medium Risk': '#ffaa00',
-                        'High Risk': '#ff6600',
-                        'Critical': '#ff073a'
+                        'Safe': '#22c55e',
+                        'Low Risk': '#3b82f6',
+                        'Medium Risk': '#f59e0b',
+                        'High Risk': '#f97316',
+                        'Critical': '#ef4444'
                     }
                 )
                 fig_pie.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', font={'color': "#e2e8f0"})
@@ -2026,7 +2275,7 @@ def main():
                 df_trend = df_hist.groupby(df_hist['Date'].dt.date)['Risk Score'].mean().reset_index()
                 
                 fig_line = px.line(df_trend, x='Date', y='Risk Score', markers=True)
-                fig_line.update_traces(line_color='#00ffcc')
+                fig_line.update_traces(line_color='#5b8dff')
                 fig_line.update_layout(
                     paper_bgcolor='rgba(0,0,0,0)', 
                     plot_bgcolor='rgba(0,0,0,0)', 
@@ -2066,7 +2315,7 @@ def main():
                     x='Category',
                     y='count',
                     labels={'Category': 'Category', 'count': 'Reports Count'},
-                    color_discrete_sequence=['#00ffcc']
+                    color_discrete_sequence=['#5b8dff']
                 )
                 fig_bar.update_layout(
                     paper_bgcolor='rgba(0,0,0,0)', 
@@ -2157,11 +2406,23 @@ def main():
     # ==========================================
     # PLATFORM FOOTER
     # ==========================================
-    st.markdown("---")
     st.markdown("""
-    <div style="text-align: center; color: #8892b0; font-family: monospace; font-size: 0.85rem; padding: 10px 0;">
-        🚨 **National Cyber Crime Helpline**: <b>1930</b> | 🌐 **National Cyber Crime Reporting Portal**: <a href="https://cybercrime.gov.in" target="_blank" style="color: #00ffcc;">cybercrime.gov.in</a><br>
-        🛡️ <i>Cyber Saathi platform uses hybrid heuristic rulesets and Random Forest ML models to analyze digital threats. Do not share secure PINs or OTPs.</i>
+    <div style="margin-top: 40px; padding: 24px 28px; border-radius: 14px;
+                background: linear-gradient(135deg, rgba(91,141,255,0.06), rgba(34,211,238,0.04));
+                border: 1px solid rgba(148,163,184,0.12); text-align: center;">
+        <div style="display:flex; align-items:center; justify-content:center; gap: 28px; flex-wrap: wrap; margin-bottom: 12px;">
+            <span style="font-size: 0.86rem; color:#f1f5f9; font-weight: 600;">
+                🚨 National Cyber Crime Helpline&nbsp;
+                <span style="color:#5b8dff; font-weight:800;">1930</span>
+            </span>
+            <span style="color:#334155;">|</span>
+            <span style="font-size: 0.86rem; color:#f1f5f9; font-weight: 600;">
+                🌐 <a href="https://cybercrime.gov.in" target="_blank" style="color: #5b8dff; text-decoration:none;">cybercrime.gov.in</a>
+            </span>
+        </div>
+        <p style="color: #64748b; font-size: 0.78rem; margin: 0; letter-spacing: 0.01em;">
+            🛡️ Cyber Saathi platform uses hybrid heuristic rulesets and Random Forest ML models to analyze digital threats. Do not share secure PINs or OTPs.
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
